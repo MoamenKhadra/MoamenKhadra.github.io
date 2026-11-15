@@ -19,6 +19,15 @@ export interface SiteConfig {
   autoOgImage: boolean;
   /** Google Search Console verification token ('' disables the meta tag). */
   googleSiteVerification: string;
+  /** Google Tag Manager (GA4) container settings. */
+  analytics: {
+    /** Master switch; false emits no GTM script and no noscript iframe. */
+    enabled: boolean;
+    /** GTM container ID (GTM-XXXXXXX). Empty string disables tracking. */
+    gtmId: string;
+    /** Emit the container in dev/preview builds too (testing only). */
+    debug: boolean;
+  };
   showPrivacyPolicy: boolean;
   footer: {
     /** Optional full override for the left footer line. Supports {year} and {author}. */

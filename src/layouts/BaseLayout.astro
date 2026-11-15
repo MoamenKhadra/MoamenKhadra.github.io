@@ -8,10 +8,11 @@ import Footer from '../components/Footer.astro';
 import Panel from '../components/Panel.astro';
 import SEO from '../components/SEO.astro';
 import JsonLd from '../components/JsonLd.astro';
+import Analytics from '../components/Analytics.astro';
 import BackToTop from '../components/islands/BackToTop.astro';
 import { ClientRouter } from 'astro:transitions';
 import faviconImg from '../assets/images/site/favicon.svg';
-import { SITE, type Locale } from '../config';
+import { SITE, analyticsActive, type Locale } from '../config';
 import {
   detectLocale,
   htmlLang,
@@ -125,6 +126,8 @@ const jsonLdBlocks = [
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f5" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141414" />
+    {/* Google Tag Manager — as early in <head> as possible. */}
+    {analyticsActive && <Analytics />}
     {/* SVG for hi-DPI browsers, PNG + ICO at stable URLs for search engines, apple-touch for iOS. */}
     <link rel="icon" href={withBase(faviconImg.src)} type="image/svg+xml" />
     <link rel="icon" type="image/png" sizes="48x48" href={withBase('/favicon.png')} />
@@ -169,6 +172,21 @@ const jsonLdBlocks = [
   </head>
 
   <body>
+    {/* GTM's documented fallback for visitors without JavaScript. */}
+    {
+      analyticsActive && (
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${SITE.analytics.gtmId}`}
+            height="0"
+            width="0"
+            style="display:none;visibility:hidden"
+            title="Google Tag Manager"
+          />
+        </noscript>
+      )
+    }
+
     <a
       href="#main"
       class="focus:bg-primary focus:text-primary-content sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-50 focus:rounded focus:px-3 focus:py-2"

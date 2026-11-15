@@ -6,7 +6,7 @@ translationKey: privacy
 
 **Effective date:** October 8, 2026
 
-**Last updated:** October 8, 2026
+**Last updated:** November 15, 2026
 
 This Privacy Policy explains how **Moamen Khadra** (“I”, “me”, or “my”)
 handles information in connection with Momentadev (the “site”). This is a
@@ -20,11 +20,17 @@ personal portfolio and professional website.
 
 ## 2. Information collected
 
-The site does not use first-party analytics, advertising trackers, a newsletter,
-payments, or a server-side contact form.
+The site does not use advertising trackers, a newsletter, payments, or a
+server-side contact form.
 
 Information may still be processed in the following situations:
 
+- **Analytics.** The site loads Google Tag Manager and Google Analytics, which
+  record how the site is used: pages and internal links visited, the site you
+  arrived from, approximate location derived from your IP address, device and
+  browser details, language, and session timing. Reports are aggregated, and I
+  do not use them to identify individual visitors. See
+  [Google’s Privacy Policy](https://policies.google.com/privacy).
 - **Hosting and security logs.** The site is hosted through GitHub Pages.
   GitHub logs visitors’ IP addresses for security purposes. See
   [GitHub’s Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
@@ -44,6 +50,7 @@ Information may still be processed in the following situations:
 Information is used only to:
 
 - operate, secure, and improve the site;
+- understand which pages and content are useful;
 - remember your theme preference;
 - respond to messages, project enquiries, or professional opportunities;
 - administer and moderate comments; and
@@ -51,13 +58,23 @@ Information is used only to:
 
 ## 4. Cookies and similar technologies
 
-Momentadev does not set first-party analytics or advertising cookies. The only
-site-controlled browser storage is local storage for the theme preference.
+Momentadev does not set first-party advertising cookies. The site-controlled
+browser storage is local storage for the theme preference; it stays on your
+device and is never sent to me.
 
-You can remove this preference at any time by clearing this site’s storage in
-your browser. GitHub, Giscus, WhatsApp, Microsoft, or other services you choose
-to open may use their own cookies or similar technologies under their respective
-policies.
+Analytics cookies are set by Google Analytics on the site’s behalf: `_ga` and
+`_ga_<container-id>` distinguish visitors and sessions and expire after up to
+two years. They are used only for the aggregate usage statistics described in
+section 2.
+
+You can refuse or remove these cookies at any time by blocking third-party
+cookies or clearing this site’s storage in your browser. Blocking them does not
+restrict any part of the site. Google also publishes an
+[Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout)
+and supports
+[browser-level opt-outs](https://policies.google.com/technologies/partner-sites).
+GitHub, Giscus, WhatsApp, Microsoft, or other services you choose to open may
+use their own cookies or similar technologies under their respective policies.
 
 ## 5. Third-party services
 
@@ -65,6 +82,9 @@ The site uses or links to the following services:
 
 - **GitHub Pages** hosts the site and provides infrastructure-level security
   logging. Review [GitHub’s Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **Google Tag Manager and Google Analytics** (Google LLC) measure site usage.
+  Review [Google’s Privacy Policy](https://policies.google.com/privacy) and
+  [how Google uses data from sites that use its services](https://policies.google.com/technologies/partner-sites).
 - **Giscus and GitHub Discussions** provide the comment feature. Comments are
   governed by [Giscus](https://giscus.app/) and GitHub’s privacy practices.
 - **WhatsApp** opens only when you choose the WhatsApp contact link. Review
@@ -78,9 +98,11 @@ before using them.
 ## 6. Legal basis (EEA/UK visitors)
 
 Where the GDPR or UK GDPR applies, processing is based on legitimate interests
-in operating a secure portfolio and responding to professional enquiries; on
-your consent where you choose to use optional features; and, where necessary,
-on compliance with legal obligations.
+in operating a secure portfolio, understanding which content is useful, and
+responding to professional enquiries; on your consent where you choose to use
+optional features or where consent is required for analytics cookies; and, where
+necessary, on compliance with legal obligations. You can withdraw consent at any
+time by blocking the cookies described in section 4.
 
 ## 7. Data retention
 
@@ -90,13 +112,14 @@ an ongoing professional relationship, unless a longer period is required by law.
 
 The site does not retain your theme preference on its servers. Hosting logs,
 comment data, and data submitted through third-party services are retained under
-the relevant provider’s policies.
+the relevant provider’s policies. Analytics data is deleted or aggregated after
+the retention period configured in Google Analytics.
 
 ## 8. International transfers
 
-GitHub, Giscus, WhatsApp, Microsoft, and their service providers may process
-information in countries other than yours. These services handle international
-transfers under their own privacy terms and applicable safeguards.
+GitHub, Google, Giscus, WhatsApp, Microsoft, and their service providers may
+process information in countries other than yours. These services handle
+international transfers under their own privacy terms and applicable safeguards.
 
 ## 9. Your privacy rights
 
@@ -107,9 +130,9 @@ processing relies on it.
 
 To make a request about information I hold, email
 [moamen.khadra@outlook.com](mailto:moamen.khadra@outlook.com). Requests about
-GitHub Pages, Giscus, WhatsApp, or Microsoft data should be directed to the
-relevant provider. EEA/UK visitors may also complain to their local data
-protection authority.
+GitHub Pages, Google Analytics, Giscus, WhatsApp, or Microsoft data should be
+directed to the relevant provider. EEA/UK visitors may also complain to their
+local data protection authority.
 
 ## 10. Children’s privacy
 

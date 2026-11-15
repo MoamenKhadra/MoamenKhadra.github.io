@@ -1,0 +1,46 @@
+---
+/**
+ * Google Tag Manager container (the GA4 tag itself is configured inside GTM).
+ *
+ * Rendered by `BaseLayout.astro` only when `analyticsActive` is true —
+ * production builds only, so `astro dev` traffic never pollutes reports. Set
+ * `PUBLIC_ANALYTICS_DEBUG=true` to test locally, `PUBLIC_ANALYTICS_ENABLED=false`
+ * or `PUBLIC_GTM_ID=` to ship a build with no tracking.
+ *
+ * Every script is `is:inline`: the snippet must ship untouched, and Astro would
+ * otherwise hoist a bundled script out of any surrounding conditional.
+ */
+import { SITE } from '../config';
+
+const gtmSrc = `https://www.googletagmanager.com/gtm.js?id=${SITE.analytics.gtmId}`;
+---
+
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    'gtm.start': new Date().getTime(),
+    event: 'gtm.js',
+  });
+</script>
+<script is:inline async src={gtmSrc}></script>
+<script is:inline>
+  // `ClientRouter` swaps the page without a reload, so the container only
+  // autotracks the landing page. Push a `page_view` for each client-side
+  // navigation. Comparing URLs (rather than a "first run" flag) keeps this
+  // correct even though `astro:page-load` also fires on the initial load, in no
+  // guaranteed order relative to this script.
+  (function () {
+    var lastUrl = location.href;
+    document.addEventListener('astro:page-load', function () {
+      if (location.href === lastUrl) return;
+      lastUrl = location.href;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'page_view',
+        page_location: location.href,
+        page_path: location.pathname + location.search,
+        page_title: document.title,
+      });
+    });
+  })();
+</script>

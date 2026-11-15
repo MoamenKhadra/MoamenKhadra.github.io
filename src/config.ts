@@ -62,6 +62,29 @@ export const REPO = {
   url: GITHUB_HANDLE ? `https://github.com/${GITHUB_HANDLE}/${GITHUB_REPO}` : 'https://github.com',
 } as const;
 
+/**
+ * Google Tag Manager container settings. The container ID is public by
+ * design (it ships in every page's HTML), so a default is safe to commit;
+ * override it via `PUBLIC_GTM_ID` or blank it out to disable tracking.
+ *
+ * Analytics only loads in production builds so `astro dev` traffic never
+ * pollutes reports. Set `PUBLIC_ANALYTICS_DEBUG=true` to test locally.
+ */
+export const ANALYTICS = {
+  /** Set `PUBLIC_ANALYTICS_ENABLED=false` to ship a build with no tracking. */
+  enabled: (import.meta.env.PUBLIC_ANALYTICS_ENABLED ?? 'true') === 'true',
+  gtmId: import.meta.env.PUBLIC_GTM_ID ?? 'GTM-WQWK93TW',
+  debug: (import.meta.env.PUBLIC_ANALYTICS_DEBUG ?? 'false') === 'true',
+} as const;
+
+/**
+ * Whether the GTM container should actually be emitted on this build.
+ * Used by both the `<head>` script and the `<body>` noscript iframe so the
+ * two never disagree.
+ */
+export const analyticsActive =
+  ANALYTICS.enabled && Boolean(ANALYTICS.gtmId) && (import.meta.env.PROD || ANALYTICS.debug);
+
 export const SITE: SiteConfig = {
   // ==========================================
   // ✅ SAFE TO EDIT (Content & Presentation)
@@ -102,6 +125,8 @@ export const SITE: SiteConfig = {
   googleSiteVerification:
     import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION ||
     'nIV5Ncqo8_lgbiAeSi93oCbX7SM3HWfj2Kx_3mKcTFE',
+  /** Google Tag Manager container (see `ANALYTICS` above). */
+  analytics: ANALYTICS,
   /** Show a link to the Privacy Policy page in the footer. */
   showPrivacyPolicy: true,
   /** Footer text/link controls. */
