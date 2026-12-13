@@ -9,14 +9,13 @@ import type { Locale } from '../config';
 
 import azizImg from '../assets/images/testimonials/aziz.jpg';
 import dawoudImg from '../assets/images/testimonials/dawoud.jpg';
-import kathemImg from '../assets/images/testimonials/kathem.jpg';
 
 export interface Testimonial {
   quote: string;
   name: string;
   role: string;
   initials: string;
-  avatar: string;
+  avatar?: string;
 }
 
 export const TESTIMONIALS: Record<Locale, readonly Testimonial[]> = {
@@ -40,10 +39,9 @@ export const TESTIMONIALS: Record<Locale, readonly Testimonial[]> = {
     {
       quote:
         'Honestly, your work is organized and excellent. May you be rewarded and blessed with continued success.',
-      name: 'Mustafa Al-Kathem',
-      role: 'Founder, Makhzun',
-      initials: 'MK',
-      avatar: kathemImg.src,
+      name: 'Anonymous client',
+      role: 'Jard project client',
+      initials: 'A',
     },
   ],
   ar: [
@@ -64,10 +62,9 @@ export const TESTIMONIALS: Record<Locale, readonly Testimonial[]> = {
     },
     {
       quote: 'والله أنت بصراحة شغلك مرتب وبيض الله وجهك في الدنيا والآخرة، ربي يبارك لك ويوفقك.',
-      name: 'مصطفى الكاظم',
-      role: 'المؤسس، مخزون',
-      initials: 'مك',
-      avatar: kathemImg.src,
+      name: 'عميل مجهول',
+      role: 'عميل مشروع جرد',
+      initials: '؟',
     },
   ],
 };
