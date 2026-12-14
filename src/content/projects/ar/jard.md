@@ -2,10 +2,12 @@
 title: جرد (Jard)
 description: إعادة بناء واجهة نظام لإدارة المخزون والمستودعات، وتطوير التقارير ونمذجة البيانات وتجربة الاستخدام.
 pubDate: 2026-10-09
-updatedDate: 2026-12-12
+updatedDate: 2026-12-14
 heroImage: ../../../assets/images/projects/jard-thumbnail.png
 heroImageAlt: لوحة معلومات جرد بالعربية تعرض ملخصًا تشغيليًا للمستودع
 tech: [Angular 22, .NET 10, EF Core 10, SQL Server, Spartan UI, Tailwind CSS]
+links:
+  demo: https://jard-ims.runasp.net
 featured: true
 caseStudy:
   label: نظام لإدارة المخزون والمستودعات

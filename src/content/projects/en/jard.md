@@ -2,10 +2,12 @@
 title: Jard (جرد)
 description: Rebuilding an inventory system frontend, improving reporting and data modelling, and extending the product for multiple warehouses.
 pubDate: 2026-10-09
-updatedDate: 2026-12-12
+updatedDate: 2026-12-14
 heroImage: ../../../assets/images/projects/jard-thumbnail.png
 heroImageAlt: Jard dashboard in Arabic showing an operational warehouse summary
 tech: [Angular 22, .NET 10, EF Core 10, SQL Server, Spartan UI, Tailwind CSS]
+links:
+  demo: https://jard-ims.runasp.net
 featured: true
 caseStudy:
   label: Inventory and warehouse management system
