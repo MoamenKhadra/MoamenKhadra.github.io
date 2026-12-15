@@ -1,0 +1,46 @@
+name: Keep the Jard demo warm
+
+# MonsterASP's free plan stops an idle application after 3 hours of silence, and
+# the Jard API carries four BackgroundServices (nightly demo reset, attachment
+# cleanup, refresh-token cleanup, reconciliation). When the pool sleeps those stop
+# with it, so the 03:00 Riyadh data reset never fires and the next visitor waits
+# ~7 s for a cold start.
+#
+# The host's AlwaysRunning and scheduled-task features are Premium-only, so this
+# workflow provides the missing traffic. It is a plain GET to a public endpoint —
+# no credentials, no repository access, nothing written anywhere.
+#
+# Scheduled workflows in public repos do not consume Actions minutes. GitHub may
+# delay a run, and disables schedules after 60 days without repository activity;
+# the 3-hour idle timeout leaves plenty of slack for both.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jard-keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Ping the health endpoint
+        run: |
+          url=https://jard-ims.runasp.net/health
+          for attempt in 1 2 3; do
+            if body=$(curl -fsS --max-time 120 "$url"); then
+              echo "OK on attempt $attempt: $body"
+              exit 0
+            fi
+            echo "attempt $attempt failed"
+            sleep 20
+          done
+          echo "::error::The Jard demo did not answer $url"
+          exit 1
