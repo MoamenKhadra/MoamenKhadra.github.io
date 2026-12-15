@@ -16,6 +16,8 @@ name: Keep the Jard demo warm
 
 on:
   schedule:
+    # Every five minutes; GitHub's scheduler may run late, which the 3-hour idle
+    # timeout tolerates. Re-saved 2026-12-15 to force schedule registration.
     - cron: '*/5 * * * *'
   workflow_dispatch:
 
