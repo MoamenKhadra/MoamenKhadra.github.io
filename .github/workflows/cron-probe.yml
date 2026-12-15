@@ -1,0 +1,18 @@
+name: Schedule probe
+
+# Temporary diagnostic: does GitHub's scheduler fire anything in this repository?
+# Removed once the answer is known.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "scheduler works at $(date -u +%FT%TZ)"
